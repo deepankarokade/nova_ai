@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Search and filter top startups by sector, funding stage, profit range, and equity offered. Find your next investment on VentureLens.">
+    <title>Explore Startups — VentureLens</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+</head>
+
+<body>
+
+    <!-- Page Loader -->
+    <div class="page-loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Ambient Background -->
+    <div class="ambient-bg">
+        <div class="ambient-orb"></div>
+        <div class="ambient-orb"></div>
+        <div class="ambient-orb"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon">💎</div>
+                <span>Venture<span class="gradient-text">Lens</span></span>
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="search.html" class="active">Explore</a>
+                <a href="investors.html">Investors</a>
+                <a href="index.html#categories">Sectors</a>
+                <a href="#footer">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" title="Toggle theme">☀️</button>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Page Content -->
+    <main class="search-page">
+        <div class="container">
+            <!-- Search Hero -->
+            <div class="search-hero animate-on-scroll">
+                <h1>Explore <span class="gradient-text">Startups</span></h1>
+                <p>Discover innovative companies ready for investment. Search, filter, and find your perfect match.</p>
+                <div class="search-bar-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-bar" id="search-input"
+                        placeholder="Search by startup name, sector, or keyword...">
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-panel animate-on-scroll">
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label for="filter-sector">Sector</label>
+                        <select class="filter-select" id="filter-sector">
+                            <option value="">All Sectors</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="FinTech">FinTech</option>
+                            <option value="EdTech">EdTech</option>
+                            <option value="E-commerce">E-commerce</option>
+                            <option value="AI & ML">AI & ML</option>
+                            <option value="Green Energy">Green Energy</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-stage">Funding Stage</label>
+                        <select class="filter-select" id="filter-stage">
+                            <option value="">All Stages</option>
+                            <option value="Pre-Seed">Pre-Seed</option>
+                            <option value="Seed">Seed</option>
+                            <option value="Series A">Series A</option>
+                            <option value="Series B">Series B</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-profit">Profit Range</label>
+                        <select class="filter-select" id="filter-profit">
+                            <option value="">All Ranges</option>
+                            <option value="low">Low ($0 — $5M)</option>
+                            <option value="medium">Medium ($5M — $10M)</option>
+                            <option value="high">High ($10M+)</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-equity">Equity Offered</label>
+                        <select class="filter-select" id="filter-equity">
+                            <option value="">Any Equity</option>
+                            <option value="low">≤ 10%</option>
+                            <option value="medium">10% — 15%</option>
+                            <option value="high">> 15%</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-secondary btn-sm" id="reset-filters">Reset</button>
+                    <button class="btn btn-primary btn-sm" id="apply-filters">Apply Filters</button>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div class="results-header">
+                <span class="results-count" id="results-count">0 startups found</span>
+            </div>
+            <div class="results-grid" id="search-results"></div>
+        </div>
+    </main>
+
+    <!-- Invest Modal -->
+    <div class="modal-overlay" id="invest-modal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeInvestModal()">✕</button>
+            <h2>💎 Express Investment Interest</h2>
+            <p>Fill in your details and our team will connect you with the startup founders.</p>
+            <form class="modal-form" onsubmit="handleInvestSubmit(event)">
+                <div class="form-group">
+                    <label for="invest-name">Full Name</label>
+                    <input type="text" id="invest-name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="invest-email">Email Address</label>
+                    <input type="email" id="invest-email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="invest-amount">Investment Amount (USD)</label>
+                    <input type="number" id="invest-amount" placeholder="50000" min="1000" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 8px;">Submit
+                    Interest →</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-brand-name">
+                        <div class="footer-brand-icon">💎</div>
+                        <span>VentureLens</span>
+                    </div>
+                    <p class="footer-description">The premier platform connecting innovative startups with visionary
+                        investors. Building the future of venture capital, one deal at a time.</p>
+                    <div class="footer-socials">
+                        <a href="#" class="footer-social" title="Twitter">𝕏</a>
+                        <a href="#" class="footer-social" title="LinkedIn">in</a>
+                        <a href="#" class="footer-social" title="GitHub">⌨</a>
+                        <a href="#" class="footer-social" title="YouTube">▶</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Platform</h4>
+                    <a href="search.html">Explore Startups</a>
+                    <a href="investors.html">Investor Network</a>
+                    <a href="#">How It Works</a>
+                    <a href="#">Pricing</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Press Kit</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                    <a href="#">Disclaimer</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 VentureLens. All rights reserved.</span>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
